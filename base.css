@@ -1,14 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
 
 :root {
-    --font-body: "Lora", serif;
-    --font-heading: "Playfair Display", sans-serif;
+    --font-body: "Libertinus Serif", serif;
+    --font-heading: "Libertinus Sans", sans-serif;
 }
 
 body {
     margin: 0;
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 1.15rem;
     color: #222;
     line-height: 1.8em;
 }

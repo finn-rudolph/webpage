@@ -5,6 +5,11 @@
       "file": "sunrise.webp",
       "caption": "Boston / Cambridge",
       "link": "boston"
+    },
+    {
+      "file": "brooklyn-bridge.webp",
+      "caption": "New York",
+      "link": "new-york"
     }
   ]
 }
