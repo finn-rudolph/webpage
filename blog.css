@@ -1,0 +1,92 @@
+h1 {
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 1.35rem;
+}
+
+.date {
+    margin: 0 0 2.3rem;
+    color: #666;
+}
+
+table,
+pre {
+    display: block;
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 0.2rem 1.5rem 0.2rem 0;
+    border-bottom: 1px solid #ccc;
+    text-align: left;
+}
+
+sup {
+    line-height: 0;
+}
+
+sup a {
+    padding: 0 0.1em;
+    text-decoration: none;
+}
+
+/* On narrow screens, the notes follow the text. */
+.notes {
+    margin: 3rem 0 -2rem;
+    padding: 2rem 0 2rem 1.5rem;
+    font-size: 0.92rem;
+    line-height: 1.5em;
+}
+
+.notes li {
+    margin-bottom: 0.7rem;
+}
+
+.notes p {
+    margin: 0 0 0.5rem;
+}
+
+.to-text {
+    text-decoration: none;
+}
+
+:target {
+    background-color: #fff3c4;
+}
+
+/* On wide screens, the notes go in the right column (see .columns in base.css).
+   Each starts at its reference, or below the previous note if that is lower. */
+@supports (top: anchor(--ref top)) {
+    @media (min-width: 900px) {
+        .notes {
+            display: contents;
+        }
+
+        .notes li {
+            position: absolute;
+            left: var(--right-column);
+            right: 2rem;
+            max-width: 22rem;
+            margin: 0;
+            top: max(
+                anchor(var(--ref) top) + 1px,
+                anchor(var(--previous) bottom, 0px) + 0.7rem
+            );
+        }
+
+        .notes p:last-child {
+            margin: 0;
+        }
+
+        .to-text {
+            display: none;
+        }
+    }
+}
