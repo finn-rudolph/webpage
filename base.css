@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap");
 
 :root {
     --font-body: "Libertinus Serif", serif;
@@ -25,12 +25,12 @@ a {
 }
 
 .home {
-    margin-bottom: 2.5rem;
     text-decoration: none;
     color: inherit;
 }
 
 .home::after,
+.back::after,
 .link-arrow::after {
     content: "";
     display: inline-block;
@@ -48,14 +48,8 @@ a {
 }
 
 .back::after {
-    content: "";
-    display: inline-block;
-    width: 0.75rem;
-    height: 0.75rem;
-    padding-left: 0.2rem;
-    background-color: currentColor;
-    mask: url("corner-down-left.svg") center / contain no-repeat;
-    -webkit-mask: url("corner-down-left.svg") center / contain no-repeat;
+    mask-image: url("corner-down-left.svg");
+    -webkit-mask-image: url("corner-down-left.svg");
 }
 
 button {

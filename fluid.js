@@ -26,13 +26,8 @@ let dyeWorkgroups = [dyeRes.x / 8, dyeRes.y / 8];
 const canvas = document.getElementById("fluidCanvas");
 const canvasContext = canvas.getContext("webgpu");
 
-// TODO: remove the no-cache
-const computeCode = await fetch("compute.wgsl", { cache: "no-store" }).then(
-  (r) => r.text(),
-);
-const renderCode = await fetch("render.wgsl", { cache: "no-store" }).then((r) =>
-  r.text(),
-);
+const computeCode = await fetch("compute.wgsl").then((r) => r.text());
+const renderCode = await fetch("render.wgsl").then((r) => r.text());
 
 // h, s, v all range from 0 to 1
 export function hsvToRgb(h, s, v) {
@@ -575,67 +570,5 @@ export function frame(time, state, callback) {
 
   state.device.queue.submit([commandEncoder.finish()]);
 
-  // if (cnt % 41 == 0) {
-  // debug_buffer(
-  //   state.data.u[state.parity.u],
-  //   (velocity_res.x + 2) * (velocity_res.y + 2) * 8,
-  //   state.device,
-  // );
-  // debug_texture(
-  //   state.data.s[state.parity.s],
-  //   dyeRes.x,
-  //   dyeRes.y,
-  //   state.device,
-  // );
-  // }
-
   requestAnimationFrame((time) => frame(time, state, callback));
-}
-
-async function debug_buffer(input, size, device) {
-  let buffer = device.createBuffer({
-    size: size,
-    usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ,
-  });
-
-  const encoder = device.createCommandEncoder();
-
-  encoder.copyBufferToBuffer(input, buffer);
-
-  device.queue.submit([encoder.finish()]);
-
-  await buffer.mapAsync(GPUMapMode.READ, 0);
-
-  const copyArrayBuffer = buffer.getMappedRange(0, size);
-  const out = copyArrayBuffer.slice();
-  buffer.unmap();
-  let arr = new Float32Array(out);
-  // console.log(arr.slice()[10000]);
-  console.log(arr.slice(10000).every((x) => x === 0));
-  console.log(arr.length);
-}
-
-async function debug_texture(input, width, height, device) {
-  let buffer = device.createBuffer({
-    size: width * height * 8,
-    usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ,
-  });
-
-  const encoder = device.createCommandEncoder();
-
-  encoder.copyTextureToBuffer(
-    { texture: input },
-    { buffer: buffer, bytesPerRow: width * 8 },
-    { width, height },
-  );
-
-  device.queue.submit([encoder.finish()]);
-
-  await buffer.mapAsync(GPUMapMode.READ, 0);
-
-  const copyArrayBuffer = buffer.getMappedRange(0, width * height * 8);
-  const out = copyArrayBuffer.slice();
-  buffer.unmap();
-  let arr = new Float32Array(out);
-  console.log(arr.slice(10000).every((x) => x === 0));
 }

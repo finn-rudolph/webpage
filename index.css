@@ -1,23 +1,8 @@
-canvas {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    width: 100%;
-    z-index: 0;
-}
-
-.content {
-    position: relative;
-    z-index: 1;
-}
-
 .personal-info {
     margin-top: max(4rem, calc(100vh - 50rem));
 }
 
-
 nav {
-    z-index: 1;
     width: 100%;
 }
 
@@ -28,7 +13,6 @@ nav ul {
     gap: 0.9rem;
     padding: 0;
     margin: 0;
-    align-items: left;
 }
 
 li a {
