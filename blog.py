@@ -1,6 +1,6 @@
-"""Converts a markdown file to a blog post: uv run blog.py path/to/post.md
+"""Converts a markdown file to a blog post: uv run blog.py uv run blog.py path/to/post.md blog/my-post/index.html
 
-Writes blog/<file name>/index.html. The file may start with a header:
+The markdown file may start with a header:
 
     ---
     date: Dec 25, 2026
@@ -77,9 +77,10 @@ md.add_render_rule("footnote_block_close", lambda *_: "</ol>\n")
 md.add_render_rule("footnote_open", footnote_open)
 md.add_render_rule("footnote_anchor", footnote_anchor)
 
-if len(sys.argv) != 2:
-    sys.exit("usage: uv run blog.py path/to/post.md")
-source = Path(sys.argv[1])
+# Requiring .html keeps swapped arguments from overwriting the markdown file.
+if len(sys.argv) != 3 or not sys.argv[2].endswith(".html"):
+    sys.exit("usage: uv run blog.py <source>.md <dest>.html")
+source, dest = Path(sys.argv[1]), Path(sys.argv[2])
 
 env = {}
 tokens = md.parse(source.read_text(encoding="utf-8"), env)
@@ -101,7 +102,6 @@ if "date" in header:
     date = f'</h1>\n<p class="date">{escape(header["date"])}</p>'
     body = body.replace("</h1>", date, 1)
 
-target = Path(__file__).parent / "blog" / source.stem / "index.html"
-target.parent.mkdir(parents=True, exist_ok=True)
-target.write_text(PAGE.format(title=escape(title), body=body), encoding="utf-8")
-print(f"wrote {target}")
+dest.parent.mkdir(parents=True, exist_ok=True)
+dest.write_text(PAGE.format(title=escape(title), body=body), encoding="utf-8")
+print(f"wrote {dest}")

@@ -31,7 +31,7 @@
 }
 
 :root {
-    --beige: #faf6ec;
+  --side-color:#faf6ec;
 }
 
 body {
@@ -114,23 +114,23 @@ h1 {
 
 @media (min-width: 900px) {
     .columns {
-        --text: 61.8%;
-        --margin: max(2rem, (61.8vw - 42rem) / 2);
+        --text: 61.8vw; /* not %, which would shift with the scrollbar */
+        --margin: max(2rem, (var(--text) - 42rem) / 2);
         --right-column: calc(var(--text) + 3rem);
         max-width: none;
-        padding: 2rem calc(38.2% + var(--margin)) 2rem var(--margin);
+        padding: 2rem calc(100% - var(--text) + var(--margin)) 2rem var(--margin);
         box-sizing: border-box;
         min-height: 100vh;
-        background: linear-gradient(to right, transparent var(--text), var(--beige) var(--text));
+        background: linear-gradient(to right, transparent var(--text), var(--side-color) var(--text));
     }
 }
 
-/* On narrow screens, the content of the right column (.side) becomes a beige
+/* On narrow screens, the content of the right column (.side) becomes a colored
    band instead. The clipped shadow extends it to the screen edges. */
 @media (width < 900px) {
     .side {
-        background: var(--beige);
-        box-shadow: 0 0 0 100vmax var(--beige);
+        background: var(--side-color);
+        box-shadow: 0 0 0 100vmax var(--side-color);
         clip-path: inset(0 -100vmax);
     }
 }
