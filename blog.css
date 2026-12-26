@@ -28,6 +28,21 @@ td {
     text-align: left;
 }
 
+code {
+    font-family: "Source Code Pro", monospace;
+    font-size: 0.85em;
+}
+
+/* Box-drawing characters are 1.4em tall, so the lines of trees connect. */
+pre {
+    font-size: 0.85em;
+    line-height: 1.35;
+}
+
+pre code {
+    font-size: inherit;
+}
+
 sup {
     line-height: 0;
 }

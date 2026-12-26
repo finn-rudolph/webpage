@@ -64,7 +64,7 @@ def footnote_anchor(self, tokens, i, options, env):
     if tokens[i].meta["subId"] > 0:
         return ""
     n = tokens[i].meta["id"] + 1
-    return f' <a class="to-text" href="#ref-{n}" aria-label="back to text">&#8617;&#xFE0E;</a>'
+    return f' <a class="to-text" href="#ref-{n}" aria-label="back to text">&uarr;</a>'
 
 
 md = MarkdownIt("commonmark").enable("table")
