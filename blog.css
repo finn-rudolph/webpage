@@ -43,6 +43,15 @@ pre code {
     font-size: inherit;
 }
 
+.nowrap {
+    white-space: nowrap;
+}
+
+.math.block {
+    margin: 1.2rem 0;
+    overflow-x: auto;
+}
+
 sup {
     line-height: 0;
 }

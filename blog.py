@@ -7,14 +7,17 @@ The markdown file may start with a header:
     ---
 
 Footnotes are written as [^name] in the text and "[^name]: ..." anywhere else.
+Math is written as $...$ or $$...$$ and converted by Temml (run "npm install" once).
 """
 
 import re
+import subprocess
 import sys
 from html import escape
 from pathlib import Path
 
 from markdown_it import MarkdownIt
+from mdit_py_plugins.dollarmath import dollarmath_plugin
 from mdit_py_plugins.footnote import footnote_plugin
 from mdit_py_plugins.front_matter import front_matter_plugin
 
@@ -26,7 +29,7 @@ PAGE = """<!doctype html>
         <title>{title}</title>
 
         <link rel="stylesheet" href="/base.css" />
-        <link rel="stylesheet" href="/blog.css" />
+        <link rel="stylesheet" href="/blog.css" />{math_css}
         <link rel="icon" type="image/svg+xml" href="/milkyway.svg" />
     </head>
     <body>
@@ -67,8 +70,38 @@ def footnote_anchor(self, tokens, i, options, env):
     return f' <a class="to-text" href="#ref-{n}" aria-label="back to text">&uarr;</a>'
 
 
+TEMML = """
+const tex = require("fs").readFileSync(0, "utf8");
+const displayMode = process.argv[1] === "true";
+try {
+    console.log(require("temml").renderToString(tex, { displayMode, throwOnError: true }));
+} catch (error) {
+    console.error(error.message);
+    process.exit(1);
+}
+"""
+
+MATH_CSS = """
+        <link rel="stylesheet" href="/fonts/temml/Temml-Libertinus.css" />"""
+
+
+def render_math(tex, options):
+    result = subprocess.run(
+        ["node", "-e", TEMML, str(options["display_mode"]).lower()],
+        input=tex,
+        capture_output=True,
+        encoding="utf-8",
+        cwd=Path(__file__).parent,  # where node_modules is
+    )
+    if result.returncode != 0:
+        sys.exit(f"cannot convert ${tex}$:\n{result.stderr}")
+    return result.stdout.strip()
+
+
 md = MarkdownIt("commonmark").enable("table")
 md.use(footnote_plugin).use(front_matter_plugin)
+# Without spaces and digits next to the dollar signs, "$5 and $10" is not math.
+md.use(dollarmath_plugin, allow_space=False, allow_digits=False, renderer=render_math)
 md.add_render_rule("html_block", strip_comments)
 md.add_render_rule("html_inline", strip_comments)
 md.add_render_rule("footnote_ref", footnote_ref)
@@ -98,10 +131,19 @@ for heading, text in zip(tokens, tokens[1:]):
         break
 
 body = md.renderer.render(tokens, md.options, env)
+# keep punctuation on the same line as the formula before it
+body = re.sub(
+    r'(<span class="math inline">(?:(?!</span>).)*</span>)([.,;:!?)]+)',
+    r'<span class="nowrap">\1\2</span>',
+    body,
+    flags=re.DOTALL,
+)
 if "date" in header:
     date = f'</h1>\n<p class="date">{escape(header["date"])}</p>'
     body = body.replace("</h1>", date, 1)
 
 dest.parent.mkdir(parents=True, exist_ok=True)
-dest.write_text(PAGE.format(title=escape(title), body=body), encoding="utf-8")
+math_css = MATH_CSS if "<math" in body else ""
+page = PAGE.format(title=escape(title), math_css=math_css, body=body)
+dest.write_text(page, encoding="utf-8")
 print(f"wrote {dest}")
