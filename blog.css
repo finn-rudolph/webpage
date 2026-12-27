@@ -63,8 +63,7 @@ sup a {
 
 /* On narrow screens, the notes follow the text. */
 .notes {
-    margin: 3rem 0 -2rem;
-    padding: 2rem 0 2rem 1.5rem;
+    padding-left: 1.5rem;
     font-size: 0.97rem;
     line-height: 1.5em;
 }

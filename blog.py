@@ -34,6 +34,7 @@ PAGE = """<!doctype html>
     </head>
     <body>
         <main class="columns">
+<a class="back" href="../">back</a>
 <a class="home" href="/">home</a>
 {body}
         </main>

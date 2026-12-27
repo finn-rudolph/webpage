@@ -114,14 +114,30 @@ h1 {
     margin-bottom: 2.3rem;
 }
 
-/* On wide screens, two columns split the screen in the golden ratio. The text
-   is in the left one; place things in the right one with position: absolute
-   and left: var(--right-column). */
+/* On wide screens, two columns split the screen in the golden ratio: the text
+   on the left, and .side on the right, placed with position: absolute and
+   left: var(--right-column). On narrow screens, .side follows the text. */
 .columns {
+    --nav-top: calc(2rem + max(4rem, 100vh - 50rem));
     position: relative;
     max-width: 42rem;
     margin: 0 auto;
     padding: 2rem;
+}
+
+.columns > :first-child {
+    margin-top: 0;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 0.9rem;
+}
+
+nav a {
+    text-decoration: none;
 }
 
 @media (min-width: 900px) {
@@ -135,14 +151,21 @@ h1 {
         min-height: 100vh;
         background: linear-gradient(to right, transparent var(--text), var(--side-color) var(--text));
     }
+
+    nav {
+        position: absolute;
+        top: var(--nav-top);
+        left: var(--right-column);
+    }
 }
 
-/* On narrow screens, the content of the right column (.side) becomes a colored
-   band instead. The clipped shadow extends it to the screen edges. */
+/* The shadow extends the background to the sides and bottom of the screen. */
 @media (width < 900px) {
     .side {
+        margin: 3rem 0 0;
+        padding: 2rem 0 0;
         background: var(--side-color);
         box-shadow: 0 0 0 100vmax var(--side-color);
-        clip-path: inset(0 -100vmax);
+        clip-path: inset(0 -100vmax -100vmax);
     }
 }

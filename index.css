@@ -1,36 +1,4 @@
-:root {
-    --top: max(4rem, calc(100vh - 50rem));
-}
-
-.personal-info {
-    margin-top: var(--top);
-}
-
-nav {
-    margin-top: -2rem;
-    padding: 2rem 0;
-}
-
-/* On wide screens, the navigation starts level with the text. */
-@media (min-width: 900px) {
-    nav {
-        position: absolute;
-        margin: 0;
-        padding: 0;
-        top: calc(2rem + var(--top));
-        left: var(--right-column);
-    }
-}
-
-nav ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-    padding: 0;
-    margin: 0;
-}
-
-li a {
-    text-decoration: none;
+/* The text starts level with the navigation. */
+.columns {
+    padding-top: var(--nav-top);
 }
