@@ -2,3 +2,17 @@
 .columns {
     padding-top: var(--nav-top);
 }
+
+.links {
+    display: flex;
+    align-items: start;
+    gap: 1.2rem;
+    margin-top: 2rem;
+}
+
+/* The top margin aligns the photo with the letters, not with the line. */
+.links img {
+    width: min(10rem, 50%);
+    height: auto;
+    margin: 0.5em 0 0 auto;
+}
