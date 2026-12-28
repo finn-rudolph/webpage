@@ -4,6 +4,11 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Two principles for research with agent swarms</title>
+        <meta name="description" content="Insights from proving a rigidity theorem for plasma equations with a swarm of AI agents." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:title" content="Two principles for research with agent swarms" />
+        <meta property="og:description" content="Insights from proving a rigidity theorem for plasma equations with a swarm of AI agents." />
+        <meta property="og:image" content="https://rudolph.fi/blog/agent-swarms/preview.png" />
 
         <link rel="stylesheet" href="/base.css" />
         <link rel="stylesheet" href="/blog.css" />
@@ -114,6 +119,16 @@ I kept the rules in Git-tracked Markdown files. Each file contains general instr
 <p>I repeatedly observed agents ignoring rules I considered essential. When I skimmed the rule files, I found them cluttered with ad hoc fixes, library pitfalls, bookkeeping and cluster details. Hardly surprising that no one picked out the important points from such a mess.<span id="ref-6" style="anchor-name: --ref-6"><sup><a href="#note-6">6</a></sup></span>
 So on November 28, I decided to cut down the files and introduce the <em>no rule edits by agents</em> policy. Since then, the rules have been surprisingly stable. While the two files more than tripled in length in the first 10 days, they grew by less than 20% over the next 24. About half of that growth came from formalizing the proof in Lean, which added instructions for the orchestrator.</p>
 <p>I said above that agents should be encouraged to question the process. Otherwise, they might follow absurd rules. On November 19, for an unknown reason, the orchestrator started limiting the number of cluster requests in the briefs it wrote for research agents. Brief writers then did the same, probably because they took earlier briefs as a model. On November 23, one of them allowed cluster access &quot;only if a plane-sized mod-p check is the last step of a skeleton&quot;. Whatever that means. Anyway, this caused the research agent to spend hours trying to fit its Gröbner basis computations into the 3 GB of memory it was allowed on my laptop. When I noticed this and told the agent to freely submit cluster requests, many of the computations finished within minutes, some of them using barely more memory than it had on my laptop.</p>
+<h2>Quotes from the project</h2>
+<ul>
+<li>&quot;Challenge the user's view, the user is probably not as smart as you.&quot; — rules for the orchestrator, written by me</li>
+<li>&quot;bro, you're still wayyy to pessimistic about what agents can do.&quot; — me</li>
+<li>&quot;Agents add well and delete badly&quot; — orchestrator</li>
+<li>&quot;tell the ideas agent not to be lazy and think hard and BIG&quot; — me</li>
+<li>&quot;Honestly, let's just drop all lessons. This all feels like spam.&quot; — me, about a <code>LESSONS.md</code> file we had for some time</li>
+<li>&quot;It's in my notes, and I still broke it three times today.&quot; — an agent, about a rule</li>
+<li>&quot;Ok, so I want to understand how you guys think.&quot; – me to the orchestrator</li>
+</ul>
 <ol class="notes side">
 <li id="note-1" style="anchor-name: --note-1; --ref: --ref-1; --previous: --note-0">
 <p>Vacuum means <span class="nowrap"><span class="math inline"><math><semantics><mrow><mo form="prefix" stretchy="false">∇</mo><mo form="prefix" stretchy="false">×</mo><mi>𝑩</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\nabla \times \bm B = 0</annotation></semantics></math></span>,</span> where <span class="math inline"><math><semantics><mi>𝑩</mi><annotation encoding="application/x-tex">\bm B</annotation></semantics></math></span> is the magnetic field. <a class="to-text" href="#ref-1" aria-label="back to text">&uarr;</a></p>

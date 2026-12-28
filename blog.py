@@ -4,7 +4,11 @@ The markdown file may start with a header:
 
     ---
     date: Dec 25, 2026
+    description: One sentence for search engines and link previews.
+    image: preview.png
     ---
+
+The image is for link previews and lies next to the html file.
 
 Footnotes are written as [^name] in the text and "[^name]: ..." anywhere else.
 Math is written as $...$ or $$...$$ and converted by Temml (run "npm install" once).
@@ -16,18 +20,21 @@ import subprocess
 import sys
 from html import escape
 from pathlib import Path
+from urllib.parse import urljoin
 
 from markdown_it import MarkdownIt
 from mdit_py_plugins.dollarmath import dollarmath_plugin
 from mdit_py_plugins.footnote import footnote_plugin
 from mdit_py_plugins.front_matter import front_matter_plugin
 
+SITE = "https://rudolph.fi/"
+
 PAGE = """<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>{title}</title>
+        <title>{title}</title>{preview}
 
         <link rel="stylesheet" href="/base.css" />
         <link rel="stylesheet" href="/blog.css" />{math_css}
@@ -42,6 +49,16 @@ PAGE = """<!doctype html>
     </body>
 </html>
 """
+
+
+PREVIEW = """
+        <meta name="description" content="{description}" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:title" content="{title}" />
+        <meta property="og:description" content="{description}" />"""
+
+PREVIEW_IMAGE = """
+        <meta property="og:image" content="{image}" />"""
 
 
 def strip_comments(self, tokens, i, options, env):
@@ -146,6 +163,13 @@ if "date" in header:
 
 dest.parent.mkdir(parents=True, exist_ok=True)
 math_css = MATH_CSS if "<math" in body else ""
-page = PAGE.format(title=escape(title), math_css=math_css, body=body)
+preview = ""
+if header.get("description"):
+    preview = PREVIEW.format(title=escape(title), description=escape(header["description"]))
+if header.get("image"):  # previews need the full address
+    path = dest.resolve().relative_to(Path(__file__).resolve().parent)
+    image = urljoin(SITE + path.as_posix(), header["image"])
+    preview += PREVIEW_IMAGE.format(image=escape(image))
+page = PAGE.format(title=escape(title), preview=preview, math_css=math_css, body=body)
 dest.write_text(page, encoding="utf-8")
 print(f"wrote {dest}")
