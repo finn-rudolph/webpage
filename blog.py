@@ -8,6 +8,7 @@ The markdown file may start with a header:
 
 Footnotes are written as [^name] in the text and "[^name]: ..." anywhere else.
 Math is written as $...$ or $$...$$ and converted by Temml (run "npm install" once).
+The pages keep the LaTeX source of each formula, for software that reads them.
 """
 
 import re
@@ -75,7 +76,7 @@ TEMML = """
 const tex = require("fs").readFileSync(0, "utf8");
 const displayMode = process.argv[1] === "true";
 try {
-    console.log(require("temml").renderToString(tex, { displayMode, throwOnError: true }));
+    console.log(require("temml").renderToString(tex, { displayMode, throwOnError: true, annotate: true }));
 } catch (error) {
     console.error(error.message);
     process.exit(1);
@@ -140,7 +141,7 @@ body = re.sub(
     flags=re.DOTALL,
 )
 if "date" in header:
-    date = f'</h1>\n<p class="date">{escape(header["date"])}</p>'
+    date = f'</h1>\n<p class="date">Finn Rudolph | {escape(header["date"])}</p>'
     body = body.replace("</h1>", date, 1)
 
 dest.parent.mkdir(parents=True, exist_ok=True)
