@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>lel</title>
+        <title>Two principles for research with agent swarms</title>
 
         <link rel="stylesheet" href="/base.css" />
         <link rel="stylesheet" href="/blog.css" />
@@ -15,33 +15,33 @@
 <a class="back" href="../">back</a>
 <a class="home" href="/">home</a>
 
-<h1>lel</h1>
+<h1>Two principles for research with agent swarms</h1>
 <p class="date">Dec 28, 2026</p>
 <p>Over the past six weeks, I used AI to prove a rigidity theorem for
-the ideal <a href="https://en.wikipedia.org/wiki/Magnetohydrodynamics">magnetohydrodynamic</a> (MHD) equations (<a href="https://arxiv.org/abs/2612.38852">preprint ↗</a>). They describe the plasma of nuclear fusion devices. Here, I share a few insights from this project about using AI swarms for research.</p>
+the ideal <a href="https://en.wikipedia.org/wiki/Magnetohydrodynamics">magnetohydrodynamic</a> (MHD) equations (<a href="https://arxiv.org/abs/2612.38852">preprint ↗</a>). They describe the plasma in nuclear fusion devices. Here, I share a few insights from this project about using agent swarms for research.</p>
 <p>The repository documenting the whole process is available at
-<a href="">TODO</a>.</p>
+<a href="https://github.com/finn-rudolph/quasisymmetry-research">github.com/finn-rudolph/quasisymmetry-research</a>.</p>
 <h2>Question the agents' approach</h2>
-<p>Agents are great at grinding along a given route. But they won't say out loud that a route is flawed, unless explicitly asked to do so. I'm not saying that AI is bad at choosing research directions. But agents will answer the question you ask. If your question already assumes an approach, they will stick with it and might waste enormous resources going down a blind alley.</p>
-<p>So don't get fixed on a single approach, since agents will not reliably pull you out of it. For me, a particularly effective way to avoid getting stuck was <em>independent agents</em>. I gave a fresh agent a self-contained statement of the problem and no access to the project's knowledge base. On its own, this rarely yields much insight, since the agent tends to default to the obvious methods. However, the following variations did the trick.</p>
-<ul>
+<p>Agents are great at grinding along a given route. But, unless explicitly asked to do so, they will not tell you that the route is unlikely to lead to a solution to the problem. I'm not saying that AI is bad at choosing research directions. But agents will answer the question you ask. If your question already assumes an approach, they will stick with it and might waste enormous resources going down a blind alley.</p>
+<p>So don't get fixated on a single approach. AI agents will not reliably pull you out of it. For me, a particularly effective way to avoid getting stuck was <em>independent agents</em>. I gave a fresh agent a self-contained statement of the problem and no access to the project's knowledge base. On its own, this rarely yields much insight, since the agent tends to default to the obvious methods. However, the following variations did the trick.</p>
+<ol>
 <li>Steering against the current approach.</li>
-<li>Providing partial results derived by existing methods, without the reasoning behind them. The agent can use them to quickly validate its hypothesis.</li>
-</ul>
+<li>Providing partial results derived by existing methods, without the reasoning behind them. The agent can use them to quickly validate its hypotheses.</li>
+</ol>
 <p>For the second variation, you should be careful that the nature of the partial results does not steer towards the old approach.</p>
-<p>I learned this while proving the theorem in the vacuum<span id="ref-1" style="anchor-name: --ref-1"><sup><a href="#note-1">1</a></sup></span> case. The agents quickly reduced the vacuum theorem to a statement (called &quot;(AX)&quot;) about the system of Taylor coefficients at the magnetic axis. It looked promising: An explicit system of equations seems tractable, and there was strong computational evidence<span id="ref-2" style="anchor-name: --ref-2"><sup><a href="#note-2">2</a></sup></span> that the statement is indeed true.
-So we went all in on this route. From November 16 on, the agents would spend two weeks and about 30,000 CPU hours on it, but (AX) was still out of reach.</p>
-<p>I repeatedly had strategy agents assess the current state of the project and propose next steps. While they had good ideas towards proving (AX), none of them questioned that (AX) is the right goal.
+<p>I arrived at these conclusions while proving the rigidity theorem in the vacuum<span id="ref-1" style="anchor-name: --ref-1"><sup><a href="#note-1">1</a></sup></span> case. The agents quickly reduced the theorem to a statement (called &quot;(AX)&quot;) about the system of Taylor coefficients at the magnetic axis. It looked promising: An explicit system of equations seemed tractable, and there was strong computational evidence<span id="ref-2" style="anchor-name: --ref-2"><sup><a href="#note-2">2</a></sup></span> that (AX) was indeed true.
+So we went all in on proving (AX). From November 16 on, the agents would spend two weeks and about 30,000 CPU hours on it, but the full statement was still out of reach.</p>
+<p>I repeatedly had strategy agents assess the current state of the project and propose next steps. While they had good ideas towards proving (AX), none of them questioned whether this was the right goal.
 On November 30, frustrated by the lack of progress, I opened a new session and gave a provocative prompt.</p>
 <blockquote>
 <p>&quot;Why is the project in this directory useless and the math completely uninteresting?&quot;</p>
 </blockquote>
-<p>Of course, this is not what I really thought about the project. The phrasing was deliberately over the top, since in my experience, AI is generally too nice and affirmative if you just ask it to &quot;Give feedback on...&quot;. I wanted to get an honest critique of the project's trajectory. The response was quite harsh.<span id="ref-3" style="anchor-name: --ref-3"><sup><a href="#note-3">3</a></sup></span> One passage in particular stayed with me.</p>
+<p>Of course, this is not what I really thought about the project. The phrasing was deliberately over the top, since in my experience, AI is generally too nice and agreeable if you just ask it to &quot;Give feedback on...&quot;. I wanted to get an honest critique of the project's trajectory. The response was quite harsh.<span id="ref-3" style="anchor-name: --ref-3"><sup><a href="#note-3">3</a></sup></span> One passage in particular stayed with me.</p>
 <blockquote>
 <p>&quot;As mathematics, it has a legitimate question and three or four real ideas from its first five days. Since then it has turned into certificate-grinding that, by its own account, explains nothing.&quot;</p>
 </blockquote>
 <p>When I asked this agent to propose next steps, it still suggested further research on (AX). Not even my provocative prompt and its <em>own</em> harsh response were enough to steer it away from the old route.</p>
-<p>But at this point, I was convinced that this was the wrong route, so I put a self-contained problem statement of the vacuum theorem in an empty directory and told an Astra agent to prove it, but <em>without using any sort of Taylor expansion</em>. The agent did not deliver a proof, but a change in perspective. It put a new, more geometric coordinate system<span id="ref-4" style="anchor-name: --ref-4"><sup><a href="#note-4">4</a></sup></span> at the center of the argument, which laid out the foundation for the proof of the vacuum theorem.</p>
+<p>But at this point, I was convinced that this was the wrong route, so I put a self-contained statement of the vacuum theorem in an empty directory and told an Astra agent to prove it, but <em>without using any sort of Taylor expansion</em>. The agent did not deliver a proof, but a change in perspective. It put a new, more geometric coordinate system<span id="ref-4" style="anchor-name: --ref-4"><sup><a href="#note-4">4</a></sup></span> at the center of the argument, which laid the foundation for the proof of the vacuum theorem.</p>
 <p>The second variation was introduced that evening, too. I started another independent agent (Fable this time), who also got a list of what we knew, but without the reasoning. It didn't prove the theorem either, but it derived the equations along the axis that the final proof is built on.</p>
 <div style="overflow-x: auto; margin: 2rem 0">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 672 126" role="img" aria-label="Timeline from November 12 to December 13" font-size="16" fill="currentColor" stroke="none" style="display: block; width: 100%; min-width: 36rem">
@@ -59,17 +59,17 @@ On November 30, frustrated by the lack of progress, I opened a new session and g
 </g>
 </svg>
 </div>
-<p>On December 5, the vacuum theorem was proved.
+<p>On December 5, only five days after the change of direction, the vacuum theorem was proved.
 Ironically, the proof did rely heavily on Taylor expansions in the end. But forbidding them temporarily forced the agents to come up with a new idea.</p>
 <h2>Own the rules</h2>
-<p>Invest time in creating a good set of rules and don't let agents edit them without your approval. Left to their own devices, agents tend to add more and more rules until the points of broader significance are buried under overly specific pitfalls and exceptions. As for <em>why</em> this happens: I asked my orchestrator agent on November 27 and got the following answer, which seems plausible to me.</p>
+<p>Invest time in creating a good set of rules and don't let agents edit them without your approval. Left to their own devices, agents tend to add more and more rules until the points of broader significance are buried under overly specific exceptions and warnings about pitfalls. As for <em>why</em> this happens: I asked my orchestrator agent on November 27 and got the following answer, which seems plausible to me.</p>
 <blockquote>
 <p>&quot;For an agent who is about to lose its context, the rules file is the only memory that lasts. So whenever something goes wrong, the cheapest way to make sure it never happens again is to add a sentence. Nobody ever deletes one […]. The files end up as a pile of fixes for one-off incidents instead of a few principles.&quot;</p>
 </blockquote>
-<p>I'm not saying that no agent should ever touch the rules. Agents can be very good at formulating rules and they should be encouraged to question the process and propose rule changes.
+<p>I'm not saying that no agent should ever touch the rules. Agents can be very good at formulating rules, and they should be encouraged to question the process and propose rule changes.
 But rule writing should be a deliberate process you are involved in. It should not happen silently in the background.</p>
-<p>Here is how this played out in my project.
-I kept all rules in git-tracked markdown files. Each file contains general instructions and guidelines for agents with a certain role, and <code>COMMON.md</code> is read by every agent.</p>
+<p>In my project, it did at first.
+I kept the rules in Git-tracked Markdown files. Each file contains general instructions and guidelines for agents with a certain role, and <code>COMMON.md</code> is read by every agent.</p>
 <pre><code>rules/
 ├── COMMON.md        every agent in the repository
 ├── ORCH.md          orchestrator
@@ -112,11 +112,11 @@ I kept all rules in git-tracked markdown files. Each file contains general instr
 </tbody>
 </table>
 <p>I repeatedly observed agents ignoring rules I considered essential. When I skimmed the rule files, I found them cluttered with ad hoc fixes, library pitfalls, bookkeeping and cluster details. Hardly surprising that no one picked out the important points from such a mess.<span id="ref-6" style="anchor-name: --ref-6"><sup><a href="#note-6">6</a></sup></span>
-So on November 28, I decided to cut down the rule files and introduce the <em>no rule edits by agents</em> policy. Since then, the rules have been surprisingly stable. While the two files more than tripled in length in the first 10 days, they grew by less than 20% over the next 24. About half of that growth came from formalizing the proof in Lean, which added instructions for the orchestrator.</p>
-<p>As for why I want agents to question stupid rules, here's a little anecdote. On November 19, for an unknown reason, the orchestrator started limiting the number of cluster requests in the briefs it wrote for research agents. Brief writers then did the same, probably because they took earlier briefs as a model. On November 23, one of them allowed cluster access &quot;only if a plane-sized mod-p check is the last step of a skeleton&quot;. Whatever that means. Anyway, this caused the research agent to spend hours trying to fit its Gröbner basis computations into the 3 GB of memory it was allowed on my laptop. When I noticed this and told the agent to freely submit cluster requests, many of the computations finished within minutes, some of them using barely more memory than was available on my laptop.</p>
+So on November 28, I decided to cut down the files and introduce the <em>no rule edits by agents</em> policy. Since then, the rules have been surprisingly stable. While the two files more than tripled in length in the first 10 days, they grew by less than 20% over the next 24. About half of that growth came from formalizing the proof in Lean, which added instructions for the orchestrator.</p>
+<p>I said above that agents should be encouraged to question the process. Otherwise, they might follow absurd rules. On November 19, for an unknown reason, the orchestrator started limiting the number of cluster requests in the briefs it wrote for research agents. Brief writers then did the same, probably because they took earlier briefs as a model. On November 23, one of them allowed cluster access &quot;only if a plane-sized mod-p check is the last step of a skeleton&quot;. Whatever that means. Anyway, this caused the research agent to spend hours trying to fit its Gröbner basis computations into the 3 GB of memory it was allowed on my laptop. When I noticed this and told the agent to freely submit cluster requests, many of the computations finished within minutes, some of them using barely more memory than it had on my laptop.</p>
 <ol class="notes side">
 <li id="note-1" style="anchor-name: --note-1; --ref: --ref-1; --previous: --note-0">
-<p>Vacuum means <span class="nowrap"><span class="math inline"><math><mrow><mo form="prefix" stretchy="false">∇</mo><mo form="prefix" stretchy="false">×</mo><mi>𝑩</mi><mo>=</mo><mn>0</mn></mrow></math></span>.</span> <a class="to-text" href="#ref-1" aria-label="back to text">&uarr;</a></p>
+<p>Vacuum means <span class="nowrap"><span class="math inline"><math><mrow><mo form="prefix" stretchy="false">∇</mo><mo form="prefix" stretchy="false">×</mo><mi>𝑩</mi><mo>=</mo><mn>0</mn></mrow></math></span>,</span> where <span class="math inline"><math><mi>𝑩</mi></math></span> is the magnetic field. <a class="to-text" href="#ref-1" aria-label="back to text">&uarr;</a></p>
 </li>
 <li id="note-2" style="anchor-name: --note-2; --ref: --ref-2; --previous: --note-1">
 <p>The computational evidence for (AX) came mostly from <em>Nullstellensatz certificates</em>. To prove (AX), one has to show that a system of polynomial equations <span class="math inline"><math><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>=</mo><mi>⋯</mi><mo>=</mo><msub><mi>f</mi><mi>n</mi></msub><mo>=</mo><mn>0</mn></mrow></math></span> has no solutions. A Nullstellensatz certificate consists of polynomials <span class="math inline"><math><mrow><msub><mi>g</mi><mn>1</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>g</mi><mi>n</mi></msub></mrow></math></span> such that <span class="nowrap"><span class="math inline"><math><mrow><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub><msub><mi>g</mi><mi>i</mi></msub><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow></math></span>.</span> If such polynomials exist over <span class="nowrap"><span class="math inline"><math><mi>ℚ</mi></math></span>,</span> the system has no solutions, not even over <span class="nowrap"><span class="math inline"><math><mi>ℂ</mi></math></span>.</span> Using <a href="https://github.com/algebraic-solving/msolve">msolve</a>, the agents found certificates modulo <span class="math inline"><math><mi>p</mi></math></span> for <span class="math inline"><math><mrow><mi>p</mi><mo>=</mo><mn>65521</mn></mrow></math></span> and <span class="nowrap"><span class="math inline"><math><mrow><mi>p</mi><mo>=</mo><mn>65519</mn></mrow></math></span>.</span> This provides strong evidence that there are no solutions over <span class="nowrap"><span class="math inline"><math><mi>ℝ</mi></math></span>,</span> which is what we are actually interested in. But it is not a rigorous proof. For example, the polynomial <span class="math inline"><math><mrow><mi>p</mi><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math></span> has a root over <span class="nowrap"><span class="math inline"><math><mi>ℝ</mi></math></span>,</span> but no root modulo <span class="nowrap"><span class="math inline"><math><mi>p</mi></math></span>.</span> <a class="to-text" href="#ref-2" aria-label="back to text">&uarr;</a></p>
@@ -128,10 +128,10 @@ So on November 28, I decided to cut down the rule files and introduce the <em>no
 <p>The coordinate system is <span class="nowrap"><span class="math inline"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>χ</mi><mo separator="true">,</mo><mi>F</mi><mo separator="true">,</mo><mi>G</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math></span>,</span> where <span class="nowrap"><span class="math inline"><math><mrow><mi>𝑩</mi><mo>=</mo><mo form="prefix" stretchy="false">∇</mo><mi>χ</mi></mrow></math></span>,</span> <span class="nowrap"><span class="math inline"><math><mrow><mi>F</mi><mo>=</mo><mi>|</mi><mi>𝑩</mi><msup><mi>|</mi><mn>2</mn></msup></mrow></math></span>,</span> <span class="nowrap"><span class="math inline"><math><mrow><mi>G</mi><mo>=</mo><mi>𝑩</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mi>F</mi></mrow></math></span>.</span> <a class="to-text" href="#ref-4" aria-label="back to text">&uarr;</a></p>
 </li>
 <li id="note-5" style="anchor-name: --note-5; --ref: --ref-5; --previous: --note-4">
-<p>The phenomenon of agent-managed files growing indefinitely is not specific to rule files. I feel like there are only two file editing policies that work with AI agents: <em>append-only</em> and <em>rewrite-only</em>. Everything that is not strictly rewrite-only tends to degrade to append-only. <a class="to-text" href="#ref-5" aria-label="back to text">&uarr;</a></p>
+<p>The phenomenon of agent-managed files growing indefinitely is not specific to rule files. I feel like there are only two file editing policies that AI agents actually follow: <em>append-only</em> and <em>rewrite-only</em>. Everything that is not strictly rewrite-only tends to degrade to append-only. <a class="to-text" href="#ref-5" aria-label="back to text">&uarr;</a></p>
 </li>
 <li id="note-6" style="anchor-name: --note-6; --ref: --ref-6; --previous: --note-5">
-<p>The section &quot;Keeping the files clean&quot; in <code>ORCH.md</code> was 621 words long. What an irony. <a class="to-text" href="#ref-6" aria-label="back to text">&uarr;</a></p>
+<p>The section &quot;Keeping the files clean&quot; in <code>ORCH.md</code> was 621 words long. The irony. <a class="to-text" href="#ref-6" aria-label="back to text">&uarr;</a></p>
 </li>
 </ol>
 
